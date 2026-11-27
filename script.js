@@ -25,6 +25,7 @@ if (quoteForm) quoteForm.addEventListener('submit', event => {
   event.preventDefault();
   const form = new FormData(event.currentTarget);
   const services = form.getAll('service').map(value => t(value));
+  const additionalServices = form.getAll('additionalService').map(value => t(value));
   const files = form.getAll('photos').filter(file => file instanceof File && file.size > 0);
   const body = [
     `${t('Name')}: ${form.get('name')}`,
@@ -32,11 +33,12 @@ if (quoteForm) quoteForm.addEventListener('submit', event => {
     `${t('E-Mail')}: ${form.get('email')}`,
     `${t('Ort')}: ${form.get('place') || '—'}`,
     `${t('Was benötigen Sie?')}: ${services.length ? services.join(', ') : '—'}`,
+    `${t('Zusätzliche Leistungen')}: ${additionalServices.length ? additionalServices.join(', ') : '—'}`,
     `${t('Fotos zum Anhängen')}: ${files.length ? files.map(file => file.name).join(', ') : t('keine')}`,
     '',
     `${t('Nachricht')}:`,
     form.get('message') || '—'
   ].join('\n');
   const subject = encodeURIComponent(t('Anfrage für ein kostenloses Angebot'));
-  window.location.href = `mailto:fenster@prohaus.info?subject=${subject}&body=${encodeURIComponent(body)}`;
+  window.location.href = `mailto:service@prohaus.info?subject=${subject}&body=${encodeURIComponent(body)}`;
 });
